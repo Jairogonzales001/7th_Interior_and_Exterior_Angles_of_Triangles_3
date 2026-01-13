@@ -16,7 +16,17 @@ const independentProblems = [
     { question: 'Triangle angles in ratio 1:2:3. Find the largest.', answer: 90 },
     { question: 'Exterior at smallest angle of 40°, 60°, 80° triangle.', answer: 140 },
     { question: 'Triangle: (5x)°, (3x+10)°, (2x-10)°. Find x.', answer: 18 },
-    { question: 'Exterior: 156°. Remote interiors are equal. Find one.', answer: 78 }
+    { question: 'Exterior: 156°. Remote interiors are equal. Find one.', answer: 78 },
+    { question: 'Equilateral triangle: All angles equal. Find one angle.', answer: 60 },
+    { question: 'Exterior: (2x+40)°. Remote interiors: 65° and 35°. Find x.', answer: 30 },
+    { question: 'Triangle: (4x-20)°, (2x+10)°, 70°. Find x.', answer: 20 },
+    { question: 'Right triangle: One acute angle is twice the other. Find the larger.', answer: 60 },
+    { question: 'Isosceles: Vertex angle is 50°. Find one base angle.', answer: 65 },
+    { question: 'Exterior angle is 5 times adjacent interior. Find exterior.', answer: 150 },
+    { question: 'Triangle angles in ratio 2:3:5. Find the smallest angle.', answer: 36 },
+    { question: 'Two angles: 45° and 85°. Find exterior at third vertex.', answer: 130 },
+    { question: 'Triangle: (3x+5)°, (2x+15)°, (x+10)°. Find x.', answer: 25 },
+    { question: 'Isosceles: Base angles (2x+10)° each, vertex 40°. Find x.', answer: 30 }
 ];
 
 let studentAnswers = {};
@@ -307,12 +317,12 @@ function checkIndependent(problem) {
     independentAnswered++;
     document.getElementById('independentScore').textContent = independentScore;
 
-    if (independentAnswered >= 10) {
+    if (independentAnswered >= 20) {
         document.getElementById('finalScore').style.display = 'block';
-        document.getElementById('finalScoreNumber').textContent = independentScore + '/10';
+        document.getElementById('finalScoreNumber').textContent = independentScore + '/20';
         document.getElementById('phase4Next').disabled = false;
-        document.getElementById('finalIndScore').textContent = independentScore + '/10';
-        document.getElementById('overallScore').textContent = (4 + independentScore) + '/14';
+        document.getElementById('finalIndScore').textContent = independentScore + '/20';
+        document.getElementById('overallScore').textContent = (4 + independentScore) + '/24';
     }
 }
 
@@ -321,7 +331,7 @@ function printResults() {
     const resultsContainer = document.getElementById('printIndependentResults');
     let resultsHTML = '';
 
-    for (let i = 1; i <= 10; i++) {
+    for (let i = 1; i <= 20; i++) {
         const problem = independentProblems[i - 1];
         const answer = studentAnswers[i];
         const isCorrect = answer ? answer.isCorrect : false;
@@ -339,8 +349,8 @@ function printResults() {
     resultsContainer.innerHTML = resultsHTML;
 
     const totalCorrect = 4 + independentScore;
-    const percentage = Math.round((totalCorrect / 14) * 100);
-    document.getElementById('printFinalScore').textContent = totalCorrect + '/14';
+    const percentage = Math.round((totalCorrect / 24) * 100);
+    document.getElementById('printFinalScore').textContent = totalCorrect + '/24';
     document.getElementById('printPercentage').textContent = percentage + '%';
 
     document.body.classList.remove('printing-worksheet');
@@ -420,7 +430,7 @@ function restartLesson() {
     });
 
     // Reset independent practice
-    for (let i = 1; i <= 10; i++) {
+    for (let i = 1; i <= 20; i++) {
         const input = document.getElementById(`ind${i}-input`);
         const resultEl = document.getElementById(`ind${i}-result`);
         const submitBtn = input.parentElement.querySelector('.submit-btn');
@@ -449,7 +459,7 @@ function restartLesson() {
 // Allow Enter key to submit in exercises
 function setupEnterKeyListeners() {
     // Independent practice
-    for (let i = 1; i <= 10; i++) {
+    for (let i = 1; i <= 20; i++) {
         const input = document.getElementById(`ind${i}-input`);
         if (input) {
             input.addEventListener('keypress', function(e) {
